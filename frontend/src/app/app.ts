@@ -1,12 +1,19 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Auth } from './auth';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
-  templateUrl: './app.html',
+  imports: [RouterOutlet],
+  template: `
+    @if (auth.session(); as s) {
+      <header>
+        <strong>ByMap moderation</strong>
+        <span>{{ s.user.username }} ({{ s.user.role }})</span>
+        <button (click)="auth.logout()">Log out</button>
+      </header>
+    }
+    <router-outlet />
+  `,
 })
-export class App {
-  protected readonly title = signal('bymap-frontend');
-}
+export class App { auth = inject(Auth); }

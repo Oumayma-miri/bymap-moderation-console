@@ -1,0 +1,66 @@
+<main>
+  <h1>Moderation queue</h1>
+  <div class="filters">
+    <label>Status
+      <select [(ngModel)]="filters.status" (ngModelChange)="filter()">
+        <option value="">All</option><option value="open">Open</option>
+        <option value="resolved">Resolved</option><option value="dismissed">Dismissed</option>
+      </select></label>
+    <label>Reason
+      <select [(ngModel)]="filters.reason" (ngModelChange)="filter()">
+        <option value="">All</option>
+        @for (r of reasons; track r) { <option [value]="r">{{ r }}</option> }
+      </select></label>
+    <label>City
+      <select [(ngModel)]="filters.city" (ngModelChange)="filter()">
+        <option value="">All</option>
+        @for (c of cities(); track c.cityId) { <option [value]="c.cityId">{{ c.city }}</option> }
+      </select></label>
+  </div>
+  @if (message()) { <p class="notice" role="status">{{ message() }}</p> }
+
+  <div class="columns">
+    <section [attr.aria-busy]="loading()">
+      @if (loading()) { <p>Loading reports…</p> }
+      @if (list(); as l) {
+        @for (r of l.items; track r._id) {
+          <button class="row" [class.active]="selected()?._id === r._id" [disabled]="saving()" (click)="open(r._id)">
+            <b>{{ r.reason }}</b> in {{ r.city?.name }}, {{ r.createdAt | date: 'medium' }}
+            <small>{{ r.post?.content }}</small>
+          </button>
+        } @empty { <p>No reports match these filters.</p> }
+        <nav>
+          <button [disabled]="l.page <= 1 || loading()" (click)="load(l.page - 1)">Previous</button>
+          <span>Page {{ l.page }} of {{ l.pages || 1 }} ({{ l.total }} reports)</span>
+          <button [disabled]="l.page >= l.pages || loading()" (click)="load(l.page + 1)">Next</button>
+        </nav>
+      }
+    </section>
+
+    @if (selected(); as r) {
+      <article>
+        <h2>Reported for {{ r.reason }}</h2>
+        <blockquote>{{ r.post?.content }}</blockquote>
+        <p>Author: {{ r.post?.author?.username }} ({{ r.post?.author?.status }}, warnings: {{ r.post?.author?.warningCount }})</p>
+        <p>Place: {{ r.post?.zone?.name }}, {{ r.city?.name }}. Post status: {{ r.post?.status }}</p>
+        <p>Reported by {{ r.reporter?.username }}. Open reports on this post: {{ r.openReportsOnPost }}</p>
+        @if (r.status === 'open') {
+          <div class="actions">
+            @for (a of actions; track a.value) {
+              <button [class.active]="pending?.value === a.value" [disabled]="saving()" (click)="pending = a">{{ a.label }}</button>
+            }
+          </div>
+          @if (pending) {
+            <label>Reason for this decision
+              <textarea [(ngModel)]="reason" maxlength="500" rows="3"></textarea></label>
+            <button class="primary" [disabled]="saving() || !reason.trim()" (click)="confirm()">
+              {{ saving() ? 'Saving…' : 'Confirm: ' + pending.label }}
+            </button>
+          }
+        } @else {
+          <p>{{ r.status }} by {{ r.moderator?.username }} ({{ r.decision }}): {{ r.decisionReason }}</p>
+        }
+      </article>
+    }
+  </div>
+</main>
