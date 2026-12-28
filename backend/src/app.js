@@ -9,6 +9,8 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json());
 app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/reports', require('./routes/reportRoutes'));
+
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
@@ -17,5 +19,9 @@ app.get('/api/health', (req, res) => {
         message: 'ByMap Moderation API is running!'
     });
 });
-
+// Last: unexpected errors return JSON without internal details
+app.use((error, req, res, next) => {
+    console.error(error);
+    res.status(error.status || 500).json({ message: error.status ? 'Invalid request' : 'Server error' });
+});
 module.exports = app;
