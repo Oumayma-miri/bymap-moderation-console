@@ -38,6 +38,12 @@ const userSchema = new mongoose.Schema(
             default: 'active'
         },
 
+        warningCount: {
+    type: Number,
+    default: 0,
+    min: 0
+    },
+
         city: {
             type: mongoose.Schema.Types.ObjectId,
             ref: 'City',
