@@ -1,5 +1,6 @@
 
 const mongoose = require('mongoose');
+const Zone = require('./Zone');
 
 const postSchema = new mongoose.Schema(
     {
@@ -43,6 +44,13 @@ const postSchema = new mongoose.Schema(
         timestamps: true
     }
 );
+
+postSchema.pre('validate', async function () {
+    if (!this.isNew && !this.isModified('city') && !this.isModified('zone')) return;
+
+    const zone = await Zone.findOne({ _id: this.zone, city: this.city });
+    if (!zone) this.invalidate('zone', 'Zone does not belong to this city');
+});
 
 postSchema.index({ city: 1, createdAt: -1 });
 postSchema.index({ author: 1, createdAt: -1 });
