@@ -165,4 +165,10 @@ Tests use a separate `bymap_test` database, which they erase. GitHub Actions run
 
 ## Use of AI
 
-I used ChatGPT and Claude as assistants. ChatGPT helped with the backend and project planning. Claude wrote most of the Angular code from my API, drafted this README and helped with debugging. I ran the project and its tests on my machine and I am responsible for the choices described here.
+I used AI tools as assistants, each for a specific purpose:
+
+- **ChatGPT:** understanding the requirements, planning the work within a short deadline and supporting the backend development.
+- **GitHub Copilot:** coding assistance, fixing bugs and investigating failing tests.
+- **Claude:** writing the Angular application from my API, setting up CI and linting, drafting this README, add caption to the demo video and helping with debugging.
+
+I gave the tools project context, ran the code and tests on my own machine, and checked the main workflows and permissions. I am responsible for the final result and the choices described here.
