@@ -1,5 +1,5 @@
 const Report = require('../models/Report');
-const Post = require('../models/Post');
+require('../models/Post');
 // Registered so that populate() can resolve them
 require('../models/City');
 require('../models/Zone');

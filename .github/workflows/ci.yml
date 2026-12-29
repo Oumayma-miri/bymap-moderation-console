@@ -19,6 +19,8 @@ jobs:
           timeout 60 bash -c 'until docker exec mongo mongosh --quiet --eval "db.hello().isWritablePrimary" | grep true; do sleep 2; done'
       - run: npm ci
         working-directory: backend
+      - run: npm run lint
+        working-directory: backend
       - run: npm test
         working-directory: backend
 

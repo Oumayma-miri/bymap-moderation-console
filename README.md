@@ -131,7 +131,7 @@ npm test
 
 34 API tests in 6 suites cover authentication, permissions, reports, decisions, the audit log and statistics. The frontend has no automated tests.
 
-Tests use a separate `bymap_test` database, which they erase. GitHub Actions runs the backend tests and the frontend build on each push. Linting is not set up.
+Tests use a separate `bymap_test` database, which they erase. GitHub Actions runs the backend tests and the frontend build on each push. ESLint also checks the backend in CI; the frontend is not linted.
 
 ## Known limits
 
