@@ -2,6 +2,20 @@
 
 A small web console for handling reports on posts and keeping a record of every moderation decision. Built for the ByMap PFE 2027 selection test (PRD-01). All data is synthetic.
 
+## Demo video
+
+[Watch the demo](https://youtu.be/62PI9yHeAWc)
+
+## Screenshots
+
+![Moderation queue](docs/queue.png)
+![Filters](docs/filters.png)
+![Filters](docs/filters1.png)
+![Filters](docs/filters2.png)
+![Statistics](docs/statistics.png)
+![Audit log](docs/audit.png)
+
+
 ## Features
 
 - Moderation queue: filters (status, reason, city), pagination, oldest first, report detail.
