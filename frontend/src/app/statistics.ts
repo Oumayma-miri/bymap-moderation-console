@@ -72,8 +72,11 @@ export class Statistics implements OnInit {
         this.data.set({
           received: s.received.byDay.reduce((sum: number, d: Count) => sum + d.count, 0),
           handled: s.totalHandled,
-          average: s.averageHandlingTimeMinutes,
-          charts: [
+      average: s.averageHandlingTimeMinutes >= 1440
+      ? (s.averageHandlingTimeMinutes / 1440).toFixed(1) + ' days'
+     : s.averageHandlingTimeMinutes >= 60
+    ? (s.averageHandlingTimeMinutes / 60).toFixed(1) + ' hours'
+    : Math.round(s.averageHandlingTimeMinutes) + ' min',          charts: [
             chart('Per city', 'City', merge(s.received.byCity, s.handled.byCity, 'city')),
             chart('Per day', 'Date', merge(s.received.byDay, s.handled.byDay, 'date')
               .sort((a, b) => a.label.localeCompare(b.label))),
